@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olekasasi Primary School – Management System</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --green: #1B4332;
+      --green-mid: #2D6A4F;
+      --green-light: #40916C;
+      --green-pale: #D8F3DC;
+      --gold: #C9973A;
+      --gold-light: #F6E8C3;
+      --cream: #F9F5F0;
+      --white: #FFFFFF;
+      --slate: #2D3748;
+      --slate-mid: #4A5568;
+      --slate-light: #718096;
+      --border: #E2E8F0;
+      --red: #C53030;
+      --red-light: #FFF5F5;
+      --blue: #2B6CB0;
+      --blue-light: #EBF8FF;
+      --purple: #6B46C1;
+      --purple-light: #FAF5FF;
+      --sidebar-w: 252px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--slate);
+      min-height: 100vh
+    }
+
+    /* ── LOGIN ── */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+      padding: 24px
+    }
+
+    .login-box {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25)
+    }
+
+    .login-logo {
+      width: 64px;
+      height: 64px;
+      background: var(--gold);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 14px
+    }
+
+    .login-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      text-align: center;
+      color: var(--green);
+      margin-bottom: 3px;
+      line-height: 1.3
+    }
+
+    .login-sub {
+      font-size: 11px;
+      text-align: center;
+      color: var(--slate-light);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 22px
+    }
+
+    .poc-tag {
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: #7B5E1E;
+      text-align: center;
+      margin-bottom: 22px;
+      font-weight: 600;
+      line-height: 1.5
+    }
+
+    .fg-login {
+      margin-bottom: 14px
+    }
+
+    .fg-login label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-mid);
+      margin-bottom: 4px
+    }
+
+    .fg-login input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      color: var(--slate);
+      outline: none;
+      transition: border 0.15s
+    }
+
+    .fg-login input:focus {
+      border-color: var(--green-light)
+    }
+
+    .login-hint {
+      font-size: 10.5px;
+      color: var(--slate-light);
+      margin-top: 3px
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.15s
+    }
+
+    .login-btn:hover {
+      background: var(--green-mid)
+    }
+
+    .login-version {
+      font-size: 10px;
+      text-align: center;
+      color: var(--slate-light);
+      margin-top: 18px
+    }
+
+    /* ── APP ── */
+    .app {
+      display: none;
+      min-height: 100vh
+    }
+
+    .app.visible {
+      display: flex
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--green);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 100;
+      overflow-y: auto
+    }
+
+    .sidebar-header {
+      padding: 20px 16px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1)
+    }
+
+    .school-crest {
+      width: 46px;
+      height: 46px;
+      background: var(--gold);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      margin-bottom: 9px
+    }
+
+    .school-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      line-height: 1.35;
+      color: white
+    }
+
+    .school-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em
+    }
+
+    .term-chip {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 3px 8px;
+      background: rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.65)
+    }
+
+    .cbc-chip {
+      display: inline-block;
+      margin-top: 4px;
+      margin-left: 4px;
+      padding: 3px 8px;
+      background: rgba(107, 70, 193, 0.3);
+      border: 1px solid rgba(107, 70, 193, 0.5);
+      border-radius: 20px;
+      font-size: 10px;
+      color: #c4b5fd
+    }
+
+    .poc-sidebar {
+      margin: 8px 12px 0;
+      padding: 6px 10px;
+      background: rgba(201, 151, 58, 0.18);
+      border: 1px solid rgba(201, 151, 58, 0.35);
+      border-radius: 7px;
+      font-size: 10px;
+      color: var(--gold-light);
+      line-height: 1.4;
+      text-align: center
+    }
+
+    .nav-section {
+      padding: 12px 8px 6px
+    }
+
+    .nav-label {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.32);
+      padding: 0 8px;
+      margin-bottom: 4px
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.68);
+      transition: all 0.15s;
+      margin-bottom: 1px
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: white
+    }
+
+    .nav-item.active {
+      background: var(--gold);
+      color: white;
+      font-weight: 600
+    }
+
+    .nav-item .icon {
+      width: 17px;
+      text-align: center;
+      font-size: 14px;
+      flex-shrink: 0
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--red);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1)
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0
+    }
+
+    .user-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: white
+    }
+
+    .user-role {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.38)
+    }
+
+    .logout-btn {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 3px
+    }
+
+    .logout-btn:hover {
+      color: white
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0
+    }
+
+    .topbar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 0 22px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50
+    }
+
+    .page-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--slate)
+    }
+
+    .breadcrumb {
+      font-size: 11px;
+      color: var(--slate-light)
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white
+    }
+
+    .btn-primary:hover {
+      background: var(--green-mid)
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--slate);
+      border: 1px solid var(--border)
+    }
+
+    .btn-outline:hover {
+      background: var(--cream)
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11.5px
+    }
+
+    .content {
+      padding: 20px 22px;
+      flex: 1
+    }
+
+    .page {
+      display: none
+    }
+
+    .page.active {
+      display: block
+    }
+
+    /* ── POC BANNER ── */
+    .poc-banner {
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 9px;
+      padding: 9px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 11.5px;
+      color: #6B4E0A;
+      line-height: 1.5
+    }
+
+    /* ── CBC LEVEL BADGE ── */
+    .cbc-level {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em
+    }
+
+    .cbc-pp {
+      background: #FAF5FF;
+      color: #6B46C1;
+      border: 1px solid #D6BCFA
+    }
+
+    .cbc-lp {
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 1px solid #BEE3F8
+    }
+
+    .cbc-up {
+      background: var(--green-pale);
+      color: var(--green);
+      border: 1px solid #9AE6B4
+    }
+
+    .cbc-js {
+      background: var(--gold-light);
+      color: #7B5E1E;
+      border: 1px solid #F6D860
+    }
+
+    /* ── PERFORMANCE LEVEL BADGES ── */
+    .perf {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700
+    }
+
+    .perf-EE {
+      background: #D8F3DC;
+      color: #1B4332
+    }
+
+    .perf-ME {
+      background: var(--blue-light);
+      color: var(--blue)
+    }
+
+    .perf-AE {
+      background: var(--gold-light);
+      color: #7B5E1E
+    }
+
+    .perf-BE {
+      background: var(--red-light);
+      color: var(--red)
+    }
+
+    /* ── STATS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin-bottom: 18px
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid var(--border)
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-bottom: 9px
+    }
+
+    .stat-icon.green {
+      background: var(--green-pale)
+    }
+
+    .stat-icon.gold {
+      background: var(--gold-light)
+    }
+
+    .stat-icon.blue {
+      background: var(--blue-light)
+    }
+
+    .stat-icon.red {
+      background: var(--red-light)
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 3px
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--slate-light);
+      margin-bottom: 3px
+    }
+
+    .stat-change {
+      font-size: 10.5px;
+      font-weight: 600
+    }
+
+    .stat-change.up {
+      color: var(--green-light)
+    }
+
+    .stat-change.down {
+      color: var(--red)
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 16px
+    }
+
+    .card-header {
+      padding: 13px 17px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate)
+    }
+
+    .card-body {
+      padding: 16px
+    }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      overflow-x: auto
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px
+    }
+
+    thead th {
+      background: var(--cream);
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--slate-light);
+      border-bottom: 1px solid var(--border)
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s
+    }
+
+    tbody tr:hover {
+      background: #f7fafc
+    }
+
+    tbody tr:last-child {
+      border-bottom: none
+    }
+
+    td {
+      padding: 9px 12px;
+      vertical-align: middle
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 10.5px;
+      font-weight: 600
+    }
+
+    .badge-green {
+      background: var(--green-pale);
+      color: var(--green)
+    }
+
+    .badge-red {
+      background: var(--red-light);
+      color: var(--red)
+    }
+
+    .badge-gold {
+      background: var(--gold-light);
+      color: #7B5E1E
+    }
+
+    .badge-blue {
+      background: var(--blue-light);
+      color: var(--blue)
+    }
+
+    .badge-grey {
+      background: #EDF2F7;
+      color: var(--slate-mid)
+    }
+
+    .badge-purple {
+      background: var(--purple-light);
+      color: var(--purple)
+    }
+
+    .action-btn {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--slate);
+      margin-right: 3px;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.12s
+    }
+
+    .action-btn:hover {
+      background: var(--cream)
+    }
+
+    .action-btn.view {
+      color: var(--blue);
+      border-color: #BEE3F8
+    }
+
+    .action-btn.view:hover {
+      background: var(--blue-light)
+    }
+
+    /* ── SEARCH ── */
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 13px;
+      flex-wrap: wrap
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 170px
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-light);
+      font-size: 13px
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 10px 7px 29px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-family: 'Inter', sans-serif;
+      background: white;
+      color: var(--slate);
+      outline: none
+    }
+
+    .search-input:focus {
+      border-color: var(--green-light)
+    }
+
+    select.filter {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-family: 'Inter', sans-serif;
+      background: white;
+      color: var(--slate);
+      outline: none;
+      cursor: pointer
+    }
+
+    /* ── FORM ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px
+    }
+
+    .fg {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .fg.full {
+      grid-column: 1/-1
+    }
+
+    .fg label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-mid)
+    }
+
+    .fg input,
+    .fg select,
+    .fg textarea {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-family: 'Inter', sans-serif;
+      color: var(--slate);
+      background: white;
+      outline: none;
+      transition: border 0.15s;
+      width: 100%
+    }
+
+    .fg input:focus,
+    .fg select:focus,
+    .fg textarea:focus {
+      border-color: var(--green-light)
+    }
+
+    .fg textarea {
+      resize: vertical;
+      min-height: 68px
+    }
+
+    /* ── MODAL ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px
+    }
+
+    .overlay.open {
+      display: flex
+    }
+
+    .modal {
+      background: white;
+      border-radius: 16px;
+      width: 540px;
+      max-width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22)
+    }
+
+    .modal-header {
+      padding: 17px 21px 13px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .modal-close {
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--slate-light);
+      background: none;
+      border: none;
+      line-height: 1;
+      padding: 2px
+    }
+
+    .modal-body {
+      padding: 17px 21px
+    }
+
+    .modal-footer {
+      padding: 13px 21px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end
+    }
+
+    /* ── MISC ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 16px
+    }
+
+    .muted {
+      color: var(--slate-light);
+      font-size: 11.5px
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 12px 0
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .mt-8 {
+      margin-top: 8px
+    }
+
+    .mt-12 {
+      margin-top: 12px
+    }
+
+    .rrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px
+    }
+
+    .rrow:last-child {
+      border-bottom: none
+    }
+
+    .s-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green-pale);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--green);
+      margin-right: 6px;
+      vertical-align: middle;
+      flex-shrink: 0
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px
+    }
+
+    .qa-btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      font-family: 'Inter', sans-serif;
+      width: 100%
+    }
+
+    .qa-btn:hover {
+      border-color: var(--green-light);
+      background: #f0faf4
+    }
+
+    .qa-icon {
+      font-size: 18px;
+      margin-bottom: 4px
+    }
+
+    .qa-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate)
+    }
+
+    .alert {
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.5
+    }
+
+    .alert-gold {
+      background: var(--gold-light);
+      color: #7B5E1E;
+      border: 1px solid #e9c46a
+    }
+
+    .alert-green {
+      background: var(--green-pale);
+      color: var(--green);
+      border: 1px solid #9AE6B4
+    }
+
+    .alert-red {
+      background: var(--red-light);
+      color: var(--red);
+      border: 1px solid #FEB2B2
+    }
+
+    .progress {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--green-light)
+    }
+
+    .analysis-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px
+    }
+
+    .analysis-label {
+      font-size: 11.5px;
+      width: 130px;
+      flex-shrink: 0;
+      color: var(--slate-mid)
+    }
+
+    .analysis-bar {
+      flex: 1;
+      height: 7px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden
+    }
+
+    .analysis-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--green-light)
+    }
+
+    .analysis-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      width: 32px;
+      text-align: right;
+      flex-shrink: 0
+    }
+
+    .profile-banner {
+      background: var(--green-pale);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px
+    }
+
+    .p-avatar {
+      width: 48px;
+      height: 48px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: white;
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    .p-name {
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .p-meta {
+      font-size: 11px;
+      color: var(--slate-light);
+      margin-top: 2px
+    }
+
+    /* ── CBC LEGEND BOX ── */
+    .cbc-legend {
+      background: var(--purple-light);
+      border: 1px solid #D6BCFA;
+      border-radius: 9px;
+      padding: 11px 14px;
+      margin-bottom: 14px
+    }
+
+    .cbc-legend-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 8px
+    }
+
+    .cbc-legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px
+    }
+
+    .cbc-legend-item {
+      font-size: 11px;
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════ LOGIN ══════════ -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <div class="login-logo">🏫</div>
+      <div class="login-school">Olekasasi Primary School</div>
+      <div class="login-sub">Student Records Management System</div>
+      <div class="poc-tag">⚠️ PROOF OF CONCEPT — Prototype built by ANU Computer Science and BBIT students (CSL300).
+        Does not store real data.</div>
+      <div class="fg-login">
+        <label>Username</label>
+        <input type="text" value="headteacher" placeholder="e.g. headteacher" />
+        <div class="login-hint">Demo — any username works</div>
+      </div>
+      <div class="fg-login">
+        <label>Password</label>
+        <input type="password" value="demo1234" />
+        <div class="login-hint">Demo — any password works</div>
+      </div>
+      <button class="login-btn" onclick="doLogin()">Sign In →</button>
+      <div class="login-version">Prototype v1.0 · CBC Aligned · ANU CSL300 · July 2026</div>
+    </div>
+  </div>
+
+  <!-- ══════════ APP ══════════ -->
+  <div class="app" id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="school-crest">🏫</div>
+        <div class="school-name">Olekasasi Primary School</div>
+        <div class="school-sub">Ongata Rongai</div>
+        <div>
+          <span class="term-chip">📅 Term 2, 2026</span>
+          <span class="cbc-chip">CBC</span>
+        </div>
+      </div>
+      <div class="poc-sidebar">⚠️ Proof of Concept Only</div>
+      <nav class="nav-section">
+        <div class="nav-label">Main</div>
+        <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="icon">📊</span>Dashboard</div>
+        <div class="nav-item" onclick="showPage('students',this)"><span class="icon">👥</span>Learners</div>
+        <div class="nav-item" onclick="showPage('fees',this)"><span class="icon">💰</span>Fees &amp; Payments<span
+            class="nav-badge">3</span></div>
+        <div class="nav-item" onclick="showPage('assessment',this)"><span class="icon">📝</span>CBC Assessment</div>
+        <div class="nav-item" onclick="showPage('attendance',this)"><span class="icon">📅</span>Attendance</div>
+        <div class="nav-label" style="margin-top:10px">Administration</div>
+        <div class="nav-item" onclick="showPage('teachers',this)"><span class="icon">👩‍🏫</span>Teachers</div>
+        <div class="nav-item" onclick="showPage('reports',this)"><span class="icon">📄</span>Reports</div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-row">
+          <div class="avatar">HT</div>
+          <div>
+            <div class="user-name">Head Teacher</div>
+            <div class="user-role">Administrator</div>
+          </div>
+          <button class="logout-btn" onclick="doLogout()" title="Sign out">⏻</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <div>
+          <div class="page-title" id="pgTitle">Dashboard</div>
+          <div class="breadcrumb" id="pgCrumb">Overview · Term 2, 2026</div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="topBtn" onclick="handleTop()">+ Add Learner</button>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <!-- ══ DASHBOARD ══ -->
+        <div class="page active" id="page-dashboard">
+          <div class="poc-banner">⚠️ <strong>Proof of Concept Prototype.</strong> All data is sample data for
+            demonstration. This system does not store or process real learner information. It shows Olekasasi Primary
+            School what a CBC-aligned digital records management system could look like.</div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon green">👥</div>
+              <div class="stat-value">247</div>
+              <div class="stat-label">Total Learners Enrolled</div>
+              <div class="stat-change up">↑ 12 new this term</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon gold">💰</div>
+              <div class="stat-value">KES 184K</div>
+              <div class="stat-label">Fees Collected – Term 2</div>
+              <div class="stat-change up">73% of term target</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue">📅</div>
+              <div class="stat-value">91%</div>
+              <div class="stat-label">School Attendance Rate</div>
+              <div class="stat-change down">↓ 2% from last week</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red">⚠️</div>
+              <div class="stat-value">38</div>
+              <div class="stat-label">Fee Defaulters</div>
+              <div class="stat-change down">Action needed</div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Recently Enrolled Learners</div>
+                  <button class="btn btn-outline btn-sm"
+                    onclick="showPage('students',document.querySelector('[onclick*=students]'))">View All →</button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Adm No.</th>
+                        <th>Grade</th>
+                        <th>Level</th>
+                        <th>Fee Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><span class="s-avatar">AH</span>Amina Hassan</td>
+                        <td>OPS/2026/247</td>
+                        <td>Grade 4</td>
+                        <td><span class="cbc-level cbc-up">Upper Primary</span></td>
+                        <td><span class="badge badge-green">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="s-avatar">BO</span>Brian Otieno</td>
+                        <td>OPS/2026/246</td>
+                        <td>Grade 6</td>
+                        <td><span class="cbc-level cbc-up">Upper Primary</span></td>
+                        <td><span class="badge badge-green">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="s-avatar">FW</span>Faith Wanjiru</td>
+                        <td>OPS/2026/245</td>
+                        <td>Grade 1</td>
+                        <td><span class="cbc-level cbc-lp">Lower Primary</span></td>
+                        <td><span class="badge badge-green">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="s-avatar">KM</span>Kelvin Mutua</td>
+                        <td>OPS/2026/244</td>
+                        <td>Grade 3</td>
+                        <td><span class="cbc-level cbc-lp">Lower Primary</span></td>
+                        <td><span class="badge badge-red">Overdue</span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="s-avatar">SC</span>Sharon Chebet</td>
+                        <td>OPS/2026/243</td>
+                        <td>Grade 7</td>
+                        <td><span class="cbc-level cbc-js">Junior Secondary</span></td>
+                        <td><span class="badge badge-green">Paid</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">Fee Collection</div>
+                  </div>
+                  <div class="card-body">
+                    <div class="flex-between" style="margin-bottom:5px"><span
+                        style="font-size:12px;font-weight:600">Term 2 Target</span><span
+                        style="font-size:12px;font-weight:700">KES 252,000</span></div>
+                    <div class="progress">
+                      <div class="progress-bar" style="width:73%"></div>
+                    </div>
+                    <div class="muted mt-8">KES 184,000 collected · KES 68,000 remaining</div>
+                    <div class="mt-12">
+                      <div class="rrow"><span>Fully Paid</span><span class="badge badge-green">209 learners</span></div>
+                      <div class="rrow"><span>Partial</span><span class="badge badge-gold">0 learners</span></div>
+                      <div class="rrow" style="border:none"><span>Overdue</span><span class="badge badge-red">38
+                          learners</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title">Alerts</div>
+                  </div>
+                  <div class="card-body" style="padding-top:9px">
+                    <div class="alert alert-red">⚠️ 38 learners have outstanding fee balances for Term 2.</div>
+                    <div class="alert alert-gold">📋 Grade 9 KPSEA preparation — Term 2 summative tasks due 31 Jul.
+                    </div>
+                    <div class="alert alert-green">✅ Term 2 formative assessment records open for entry.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Quick Actions</div>
+                </div>
+                <div class="card-body">
+                  <div class="quick-actions">
+                    <button class="qa-btn" onclick="openModal('mAddStudent')">
+                      <div class="qa-icon">➕</div>
+                      <div class="qa-label">Add Learner</div>
+                    </button>
+                    <button class="qa-btn" onclick="openModal('mRecordFee')">
+                      <div class="qa-icon">💳</div>
+                      <div class="qa-label">Record Fee</div>
+                    </button>
+                    <button class="qa-btn"
+                      onclick="showPage('attendance',document.querySelector('[onclick*=attendance]'))">
+                      <div class="qa-icon">✅</div>
+                      <div class="qa-label">Attendance</div>
+                    </button>
+                    <button class="qa-btn" onclick="showPage('reports',document.querySelector('[onclick*=reports]'))">
+                      <div class="qa-icon">📄</div>
+                      <div class="qa-label">Reports</div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Attendance by Grade</div>
+                </div>
+                <div class="card-body">
+                  <div class="rrow"><span>PP1</span><span style="color:var(--green);font-weight:700">96%</span></div>
+                  <div class="rrow"><span>PP2</span><span style="color:var(--green);font-weight:700">94%</span></div>
+                  <div class="rrow"><span>Grade 1</span><span style="color:var(--green);font-weight:700">93%</span>
+                  </div>
+                  <div class="rrow"><span>Grade 2</span><span style="color:var(--blue);font-weight:700">90%</span></div>
+                  <div class="rrow"><span>Grade 3</span><span style="color:var(--blue);font-weight:700">88%</span></div>
+                  <div class="rrow"><span>Grade 4</span><span style="color:var(--blue);font-weight:700">87%</span></div>
+                  <div class="rrow"><span>Grade 5</span><span style="color:var(--blue);font-weight:700">91%</span></div>
+                  <div class="rrow"><span>Grade 6</span><span style="color:var(--gold);font-weight:700">84%</span></div>
+                  <div class="rrow"><span>Grade 7</span><span style="color:var(--blue);font-weight:700">89%</span></div>
+                  <div class="rrow" style="border:none"><span>Grade 8</span><span
+                      style="color:var(--green);font-weight:700">95%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ LEARNERS ══ -->
+        <div class="page" id="page-students">
+          <div class="poc-banner">⚠️ <strong>Sample data only.</strong> Learner records shown are fictional and for
+            demonstration purposes only.</div>
+          <div class="search-bar">
+            <div class="search-wrap"><span class="search-icon">🔍</span><input class="search-input"
+                placeholder="Search name or admission number…" oninput="filterStudents(this.value)" /></div>
+            <select class="filter" onchange="filterGrade(this.value)">
+              <option value="">All Grades</option>
+              <optgroup label="Pre-Primary">
+                <option>PP1</option>
+                <option>PP2</option>
+              </optgroup>
+              <optgroup label="Lower Primary">
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+              </optgroup>
+              <optgroup label="Upper Primary">
+                <option>Grade 4</option>
+                <option>Grade 5</option>
+                <option>Grade 6</option>
+              </optgroup>
+              <optgroup label="Junior Secondary">
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+              </optgroup>
+            </select>
+            <select class="filter">
+              <option value="">All Status</option>
+              <option>Paid</option>
+              <option>Overdue</option>
+              <option>Partial</option>
+            </select>
+            <button class="btn btn-primary" onclick="openModal('mAddStudent')">+ Add Learner</button>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">All Learners <span class="muted" style="font-weight:400">(247 enrolled)</span>
+              </div>
+              <button class="btn btn-outline btn-sm">⬇ Export</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Adm No.</th>
+                    <th>Full Name</th>
+                    <th>Grade</th>
+                    <th>CBC Level</th>
+                    <th>Gender</th>
+                    <th>Guardian</th>
+                    <th>Phone</th>
+                    <th>Fee Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sTbody">
+                  <tr>
+                    <td>OPS/2026/247</td>
+                    <td><span class="s-avatar">AH</span>Amina Hassan</td>
+                    <td>Grade 4</td>
+                    <td><span class="cbc-level cbc-up">Upper Primary</span></td>
+                    <td>F</td>
+                    <td>Hassan Ali</td>
+                    <td>0712 345 678</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/246</td>
+                    <td><span class="s-avatar">BO</span>Brian Otieno</td>
+                    <td>Grade 6</td>
+                    <td><span class="cbc-level cbc-up">Upper Primary</span></td>
+                    <td>M</td>
+                    <td>Mary Otieno</td>
+                    <td>0723 456 789</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/245</td>
+                    <td><span class="s-avatar">FW</span>Faith Wanjiru</td>
+                    <td>Grade 1</td>
+                    <td><span class="cbc-level cbc-lp">Lower Primary</span></td>
+                    <td>F</td>
+                    <td>Peter Wanjiru</td>
+                    <td>0734 567 890</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/244</td>
+                    <td><span class="s-avatar">KM</span>Kelvin Mutua</td>
+                    <td>Grade 3</td>
+                    <td><span class="cbc-level cbc-lp">Lower Primary</span></td>
+                    <td>M</td>
+                    <td>Grace Mutua</td>
+                    <td>0745 678 901</td>
+                    <td><span class="badge badge-red">Overdue</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/243</td>
+                    <td><span class="s-avatar">SC</span>Sharon Chebet</td>
+                    <td>Grade 7</td>
+                    <td><span class="cbc-level cbc-js">Junior Secondary</span></td>
+                    <td>F</td>
+                    <td>John Chebet</td>
+                    <td>0756 789 012</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/242</td>
+                    <td><span class="s-avatar">DK</span>Daniel Kamau</td>
+                    <td>Grade 8</td>
+                    <td><span class="cbc-level cbc-js">Junior Secondary</span></td>
+                    <td>M</td>
+                    <td>Alice Kamau</td>
+                    <td>0767 890 123</td>
+                    <td><span class="badge badge-gold">Partial</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/241</td>
+                    <td><span class="s-avatar">LA</span>Lilian Akinyi</td>
+                    <td>Grade 5</td>
+                    <td><span class="cbc-level cbc-up">Upper Primary</span></td>
+                    <td>F</td>
+                    <td>Tom Akinyi</td>
+                    <td>0778 901 234</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/240</td>
+                    <td><span class="s-avatar">MK</span>Moses Kipchoge</td>
+                    <td>Grade 2</td>
+                    <td><span class="cbc-level cbc-lp">Lower Primary</span></td>
+                    <td>M</td>
+                    <td>Ruth Kipchoge</td>
+                    <td>0789 012 345</td>
+                    <td><span class="badge badge-red">Overdue</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/239</td>
+                    <td><span class="s-avatar">JN</span>Jane Njoki</td>
+                    <td>PP2</td>
+                    <td><span class="cbc-level cbc-pp">Pre-Primary</span></td>
+                    <td>F</td>
+                    <td>James Njoki</td>
+                    <td>0700 123 456</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/238</td>
+                    <td><span class="s-avatar">EK</span>Elijah Kiprotich</td>
+                    <td>Grade 9</td>
+                    <td><span class="cbc-level cbc-js">Junior Secondary</span></td>
+                    <td>M</td>
+                    <td>Mercy Kiprotich</td>
+                    <td>0711 234 567</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn view" onclick="openModal('mViewStudent')">View</button><button
+                        class="action-btn">Edit</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ FEES ══ -->
+        <div class="page" id="page-fees">
+          <div class="poc-banner">⚠️ <strong>Sample data only.</strong> Fee records are fictional demonstrations.</div>
+          <div class="two-col" style="margin-bottom:14px">
+            <div class="stat-card">
+              <div class="stat-icon gold">💰</div>
+              <div class="stat-value">KES 184,000</div>
+              <div class="stat-label">Total Collected – Term 2</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red">📋</div>
+              <div class="stat-value">KES 68,000</div>
+              <div class="stat-label">Outstanding Balance</div>
+            </div>
+          </div>
+          <div class="search-bar">
+            <div class="search-wrap"><span class="search-icon">🔍</span><input class="search-input"
+                placeholder="Search learner name or admission number…" /></div>
+            <select class="filter">
+              <option value="">All Grades</option>
+              <optgroup label="Pre-Primary">
+                <option>PP1</option>
+                <option>PP2</option>
+              </optgroup>
+              <optgroup label="Lower Primary">
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+              </optgroup>
+              <optgroup label="Upper Primary">
+                <option>Grade 4</option>
+                <option>Grade 5</option>
+                <option>Grade 6</option>
+              </optgroup>
+              <optgroup label="Junior Secondary">
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+              </optgroup>
+            </select>
+            <select class="filter">
+              <option>All Status</option>
+              <option>Paid</option>
+              <option>Partial</option>
+              <option>Overdue</option>
+            </select>
+            <button class="btn btn-primary" onclick="openModal('mRecordFee')">+ Record Payment</button>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Fee Records – Term 2, 2026</div><button class="btn btn-outline btn-sm">⬇
+                Export</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Adm No.</th>
+                    <th>Learner Name</th>
+                    <th>Grade</th>
+                    <th>Required</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                    <th>Last Payment</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>OPS/2026/247</td>
+                    <td>Amina Hassan</td>
+                    <td>Grade 4</td>
+                    <td>KES 3,500</td>
+                    <td>KES 3,500</td>
+                    <td>KES 0</td>
+                    <td>02 Jul 2026</td>
+                    <td>M-Pesa</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn" onclick="openModal('mRecordFee')">Receipt</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/246</td>
+                    <td>Brian Otieno</td>
+                    <td>Grade 6</td>
+                    <td>KES 3,500</td>
+                    <td>KES 3,500</td>
+                    <td>KES 0</td>
+                    <td>05 Jul 2026</td>
+                    <td>Cash</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn" onclick="openModal('mRecordFee')">Receipt</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/244</td>
+                    <td>Kelvin Mutua</td>
+                    <td>Grade 3</td>
+                    <td>KES 3,500</td>
+                    <td>KES 0</td>
+                    <td>KES 3,500</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><span class="badge badge-red">Overdue</span></td>
+                    <td><button class="action-btn" onclick="openModal('mRecordFee')">Record</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/242</td>
+                    <td>Daniel Kamau</td>
+                    <td>Grade 8</td>
+                    <td>KES 3,500</td>
+                    <td>KES 2,000</td>
+                    <td>KES 1,500</td>
+                    <td>10 Jul 2026</td>
+                    <td>M-Pesa</td>
+                    <td><span class="badge badge-gold">Partial</span></td>
+                    <td><button class="action-btn" onclick="openModal('mRecordFee')">Record</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/240</td>
+                    <td>Moses Kipchoge</td>
+                    <td>Grade 2</td>
+                    <td>KES 3,500</td>
+                    <td>KES 0</td>
+                    <td>KES 3,500</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><span class="badge badge-red">Overdue</span></td>
+                    <td><button class="action-btn" onclick="openModal('mRecordFee')">Record</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/241</td>
+                    <td>Lilian Akinyi</td>
+                    <td>Grade 5</td>
+                    <td>KES 3,500</td>
+                    <td>KES 3,500</td>
+                    <td>KES 0</td>
+                    <td>08 Jul 2026</td>
+                    <td>Cash</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn" onclick="openModal('mRecordFee')">Receipt</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/2026/239</td>
+                    <td>Jane Njoki</td>
+                    <td>PP2</td>
+                    <td>KES 2,500</td>
+                    <td>KES 2,500</td>
+                    <td>KES 0</td>
+                    <td>01 Jul 2026</td>
+                    <td>M-Pesa</td>
+                    <td><span class="badge badge-green">Paid</span></td>
+                    <td><button class="action-btn" onclick="openModal('mRecordFee')">Receipt</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ CBC ASSESSMENT ══ -->
+        <div class="page" id="page-assessment">
+          <div class="poc-banner">⚠️ <strong>Sample data only.</strong> Assessment records are fictional. In the full
+            system, teachers would enter formative and summative task scores and the system would auto-calculate
+            performance levels.</div>
+
+          <div class="cbc-legend">
+            <div class="cbc-legend-title">📘 CBC Performance Levels</div>
+            <div class="cbc-legend-grid">
+              <div class="cbc-legend-item"><span class="perf perf-EE">EE</span> Exceeding Expectations (85–100%)</div>
+              <div class="cbc-legend-item"><span class="perf perf-ME">ME</span> Meeting Expectations (70–84%)</div>
+              <div class="cbc-legend-item"><span class="perf perf-AE">AE</span> Approaching Expectations (50–69%)</div>
+              <div class="cbc-legend-item"><span class="perf perf-BE">BE</span> Below Expectations (0–49%)</div>
+            </div>
+          </div>
+
+          <div class="search-bar">
+            <select class="filter" id="gradeFilter">
+              <option value="">All Grades</option>
+              <optgroup label="Pre-Primary">
+                <option>PP1</option>
+                <option>PP2</option>
+              </optgroup>
+              <optgroup label="Lower Primary">
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+              </optgroup>
+              <optgroup label="Upper Primary">
+                <option>Grade 4</option>
+                <option>Grade 5</option>
+                <option>Grade 6</option>
+              </optgroup>
+              <optgroup label="Junior Secondary">
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+              </optgroup>
+            </select>
+            <select class="filter">
+              <option>Term 2, 2026</option>
+              <option>Term 1, 2026</option>
+              <option>Term 3, 2025</option>
+            </select>
+            <select class="filter">
+              <option>Summative Assessment</option>
+              <option>Formative CAT 1</option>
+              <option>Formative CAT 2</option>
+              <option>Portfolio Review</option>
+            </select>
+            <button class="btn btn-primary" onclick="openModal('mAddGrade')">+ Enter Assessment</button>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Grade 4 – Upper Primary · Summative Assessment</div>
+                <button class="btn btn-outline btn-sm">⬇ Export</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Learner</th>
+                      <th>English</th>
+                      <th>Kiswahili</th>
+                      <th>Mathematics</th>
+                      <th>Integrated Sci.</th>
+                      <th>Social Studies</th>
+                      <th>Creative Arts</th>
+                      <th>Overall</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Amina Hassan</td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-EE">EE</span></td>
+                      <td><span class="perf perf-AE">AE</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-EE">EE</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                    </tr>
+                    <tr>
+                      <td>Kelvin Mutua</td>
+                      <td><span class="perf perf-AE">AE</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-AE">AE</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-AE">AE</span></td>
+                    </tr>
+                    <tr>
+                      <td>Lilian Akinyi</td>
+                      <td><span class="perf perf-EE">EE</span></td>
+                      <td><span class="perf perf-EE">EE</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-EE">EE</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-EE">EE</span></td>
+                      <td><span class="perf perf-EE">EE</span></td>
+                    </tr>
+                    <tr>
+                      <td>Moses Kipchoge</td>
+                      <td><span class="perf perf-BE">BE</span></td>
+                      <td><span class="perf perf-AE">AE</span></td>
+                      <td><span class="perf perf-BE">BE</span></td>
+                      <td><span class="perf perf-AE">AE</span></td>
+                      <td><span class="perf perf-AE">AE</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-BE">BE</span></td>
+                    </tr>
+                    <tr>
+                      <td>Faith Wanjiru</td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-EE">EE</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-EE">EE</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                      <td><span class="perf perf-ME">ME</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Grade 4 – Performance Summary</div>
+              </div>
+              <div class="card-body">
+                <div class="muted" style="margin-bottom:12px">Grade 4 · Upper Primary · Term 2, 2026</div>
+                <div class="analysis-row">
+                  <div class="analysis-label">English</div>
+                  <div class="analysis-bar">
+                    <div class="analysis-fill" style="width:68%"></div>
+                  </div>
+                  <div class="analysis-val" style="color:var(--blue)">ME</div>
+                </div>
+                <div class="analysis-row">
+                  <div class="analysis-label">Kiswahili</div>
+                  <div class="analysis-bar">
+                    <div class="analysis-fill" style="width:80%"></div>
+                  </div>
+                  <div class="analysis-val" style="color:var(--green)">ME</div>
+                </div>
+                <div class="analysis-row">
+                  <div class="analysis-label">Mathematics</div>
+                  <div class="analysis-bar">
+                    <div class="analysis-fill" style="width:62%"></div>
+                  </div>
+                  <div class="analysis-val" style="color:var(--gold)">AE</div>
+                </div>
+                <div class="analysis-row">
+                  <div class="analysis-label">Integrated Sci.</div>
+                  <div class="analysis-bar">
+                    <div class="analysis-fill" style="width:70%"></div>
+                  </div>
+                  <div class="analysis-val" style="color:var(--blue)">ME</div>
+                </div>
+                <div class="analysis-row">
+                  <div class="analysis-label">Social Studies</div>
+                  <div class="analysis-bar">
+                    <div class="analysis-fill" style="width:75%"></div>
+                  </div>
+                  <div class="analysis-val" style="color:var(--blue)">ME</div>
+                </div>
+                <div class="analysis-row">
+                  <div class="analysis-label">Creative Arts</div>
+                  <div class="analysis-bar">
+                    <div class="analysis-fill" style="width:86%"></div>
+                  </div>
+                  <div class="analysis-val" style="color:var(--green)">EE</div>
+                </div>
+                <hr class="divider" />
+                <div class="flex-between"><span style="font-size:12px;font-weight:700">Class Overall</span><span
+                    class="perf perf-ME" style="font-size:13px">Meeting Expectations</span></div>
+                <div class="flex-between mt-8"><span class="muted">Needs most support</span><span
+                    class="badge badge-gold">Mathematics</span></div>
+                <div class="flex-between mt-8"><span class="muted">Strongest area</span><span
+                    class="badge badge-green">Creative Arts</span></div>
+                <div class="flex-between mt-8"><span class="muted">Learners needing support</span><span
+                    class="badge badge-red">Moses Kipchoge (BE)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower Primary note -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Grade 1 – Lower Primary · Formative Assessment (CAT 1)</div><button
+                class="btn btn-outline btn-sm">⬇ Export</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Learner</th>
+                    <th>Literacy Activities</th>
+                    <th>Kiswahili</th>
+                    <th>Mathematics</th>
+                    <th>Environmental Activities</th>
+                    <th>Creative Activities</th>
+                    <th>Religious Ed.</th>
+                    <th>Overall</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Faith Wanjiru</td>
+                    <td><span class="perf perf-EE">EE</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-EE">EE</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-EE">EE</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-EE">EE</span></td>
+                  </tr>
+                  <tr>
+                    <td>Brian Otieno</td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-AE">AE</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-AE">AE</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                  </tr>
+                  <tr>
+                    <td>Jane Njoki</td>
+                    <td><span class="perf perf-AE">AE</span></td>
+                    <td><span class="perf perf-AE">AE</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-AE">AE</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-ME">ME</span></td>
+                    <td><span class="perf perf-AE">AE</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ ATTENDANCE ══ -->
+        <div class="page" id="page-attendance">
+          <div class="poc-banner">⚠️ <strong>Sample data only.</strong> Attendance records are fictional demonstrations.
+          </div>
+          <div class="search-bar">
+            <select class="filter">
+              <option value="">All Grades</option>
+              <optgroup label="Pre-Primary">
+                <option>PP1</option>
+                <option>PP2</option>
+              </optgroup>
+              <optgroup label="Lower Primary">
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+              </optgroup>
+              <optgroup label="Upper Primary">
+                <option>Grade 4</option>
+                <option>Grade 5</option>
+                <option>Grade 6</option>
+              </optgroup>
+              <optgroup label="Junior Secondary">
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+              </optgroup>
+            </select>
+            <input type="date" class="filter" value="2026-07-15" />
+            <button class="btn btn-primary">✅ Mark Today's Attendance</button>
+            <button class="btn btn-outline btn-sm">⬇ Export Month</button>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Grade 4 – Attendance Register (July 2026)</div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Learner</th>
+                      <th>7 Jul</th>
+                      <th>8 Jul</th>
+                      <th>9 Jul</th>
+                      <th>10 Jul</th>
+                      <th>11 Jul</th>
+                      <th>14 Jul</th>
+                      <th>15 Jul</th>
+                      <th>Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Amina Hassan</td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-red">A</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td style="color:var(--green);font-weight:700">86%</td>
+                    </tr>
+                    <tr>
+                      <td>Kelvin Mutua</td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td style="color:var(--green);font-weight:700">100%</td>
+                    </tr>
+                    <tr>
+                      <td>Faith Wanjiru</td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-red">A</span></td>
+                      <td><span class="badge badge-red">A</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td style="color:var(--gold);font-weight:700">71%</td>
+                    </tr>
+                    <tr>
+                      <td>Lilian Akinyi</td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-red">A</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-red">A</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td style="color:var(--gold);font-weight:700">71%</td>
+                    </tr>
+                    <tr>
+                      <td>Moses Kipchoge</td>
+                      <td><span class="badge badge-red">A</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td><span class="badge badge-red">A</span></td>
+                      <td><span class="badge badge-green">P</span></td>
+                      <td style="color:var(--gold);font-weight:700">71%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">School Attendance Summary</div>
+                </div>
+                <div class="card-body">
+                  <div class="rrow"><span>PP1</span><span style="color:var(--green);font-weight:700">96%</span></div>
+                  <div class="rrow"><span>PP2</span><span style="color:var(--green);font-weight:700">94%</span></div>
+                  <div class="rrow"><span>Grade 1</span><span style="color:var(--green);font-weight:700">93%</span>
+                  </div>
+                  <div class="rrow"><span>Grade 2</span><span style="color:var(--blue);font-weight:700">90%</span></div>
+                  <div class="rrow"><span>Grade 3</span><span style="color:var(--blue);font-weight:700">88%</span></div>
+                  <div class="rrow"><span>Grade 4</span><span style="color:var(--blue);font-weight:700">83%</span></div>
+                  <div class="rrow"><span>Grade 5</span><span style="color:var(--blue);font-weight:700">91%</span></div>
+                  <div class="rrow"><span>Grade 6</span><span style="color:var(--gold);font-weight:700">84%</span></div>
+                  <div class="rrow"><span>Grade 7</span><span style="color:var(--blue);font-weight:700">89%</span></div>
+                  <div class="rrow" style="border:none"><span>Grade 8</span><span
+                      style="color:var(--green);font-weight:700">95%</span></div>
+                  <hr class="divider" />
+                  <div class="flex-between"><span style="font-weight:700;font-size:12.5px">School Average</span><span
+                      style="font-size:14px;font-weight:700;color:var(--green)">91%</span></div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Absenteeism Alerts</div>
+                </div>
+                <div class="card-body" style="padding-top:9px">
+                  <div class="alert alert-red">⚠️ Faith Wanjiru (Gr.4) – absent 3+ days this month. Guardian contact
+                    recommended.</div>
+                  <div class="alert alert-gold">📋 Grade 6 attendance below 85% this week. Follow up needed.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ TEACHERS ══ -->
+        <div class="page" id="page-teachers">
+          <div class="poc-banner">⚠️ <strong>Sample data only.</strong> Teacher records are fictional.</div>
+          <div class="search-bar">
+            <div class="search-wrap"><span class="search-icon">🔍</span><input class="search-input"
+                placeholder="Search teacher name…" /></div>
+            <button class="btn btn-primary" onclick="openModal('mAddTeacher')">+ Add Teacher</button>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Teaching Staff (8 Teachers)</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Staff No.</th>
+                    <th>Full Name</th>
+                    <th>Learning Area / Grade</th>
+                    <th>TSC No.</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>OPS/T/001</td>
+                    <td>Mr. James Mwangi</td>
+                    <td>Mathematics – Grade 7, 8 &amp; 9</td>
+                    <td>TSC/12345</td>
+                    <td>0700 111 222</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                    <td><button class="action-btn view">View</button><button class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/T/002</td>
+                    <td>Mrs. Grace Njeri</td>
+                    <td>English – Grade 5 &amp; 6</td>
+                    <td>TSC/23456</td>
+                    <td>0700 333 444</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                    <td><button class="action-btn view">View</button><button class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/T/003</td>
+                    <td>Mr. Peter Ochieng</td>
+                    <td>Integrated Science – Grade 6, 7 &amp; 8</td>
+                    <td>TSC/34567</td>
+                    <td>0700 555 666</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                    <td><button class="action-btn view">View</button><button class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/T/004</td>
+                    <td>Ms. Sarah Waweru</td>
+                    <td>Grade Teacher – Grade 1 (Lower Primary)</td>
+                    <td>TSC/45678</td>
+                    <td>0700 777 888</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                    <td><button class="action-btn view">View</button><button class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/T/005</td>
+                    <td>Mr. David Kimani</td>
+                    <td>ICT / Digital Literacy – All Grades</td>
+                    <td>TSC/56789</td>
+                    <td>0700 999 000</td>
+                    <td><span class="badge badge-gold">On Leave</span></td>
+                    <td><button class="action-btn view">View</button><button class="action-btn">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>OPS/T/006</td>
+                    <td>Ms. Joyce Kamau</td>
+                    <td>Pre-Primary – PP1 &amp; PP2</td>
+                    <td>TSC/67890</td>
+                    <td>0701 112 233</td>
+                    <td><span class="badge badge-green">Active</span></td>
+                    <td><button class="action-btn view">View</button><button class="action-btn">Edit</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ REPORTS ══ -->
+        <div class="page" id="page-reports">
+          <div class="poc-banner">⚠️ <strong>Prototype demonstration only.</strong> Generate and Download buttons
+            demonstrate the interface — actual export would be built in the production system.</div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Generate Report</div>
+              </div>
+              <div class="card-body">
+                <div class="fg" style="margin-bottom:11px"><label>Report Type</label>
+                  <select>
+                    <option>CBC Assessment Analysis</option>
+                    <option>Learner Performance Report Card</option>
+                    <option>Fee Collection Summary</option>
+                    <option>Fee Defaulters List</option>
+                    <option>Attendance Summary</option>
+                    <option>Grade Performance Comparison</option>
+                    <option>Learners Needing Support (BE)</option>
+                  </select>
+                </div>
+                <div class="fg" style="margin-bottom:11px"><label>Grade / Level</label>
+                  <select>
+                    <option>All Grades</option>
+                    <optgroup label="Pre-Primary">
+                      <option>PP1</option>
+                      <option>PP2</option>
+                    </optgroup>
+                    <optgroup label="Lower Primary">
+                      <option>Grade 1</option>
+                      <option>Grade 2</option>
+                      <option>Grade 3</option>
+                    </optgroup>
+                    <optgroup label="Upper Primary">
+                      <option>Grade 4</option>
+                      <option>Grade 5</option>
+                      <option>Grade 6</option>
+                    </optgroup>
+                    <optgroup label="Junior Secondary">
+                      <option>Grade 7</option>
+                      <option>Grade 8</option>
+                      <option>Grade 9</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="fg" style="margin-bottom:14px"><label>Term</label>
+                  <select>
+                    <option>Term 2, 2026</option>
+                    <option>Term 1, 2026</option>
+                    <option>Term 3, 2025</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" style="width:100%" onclick="openModal('mReport')">Generate
+                  Report</button>
+                <div class="muted mt-8" style="text-align:center">Reports can be printed or saved as PDF</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">CBC Assessment Analysis Preview</div>
+              </div>
+              <div class="card-body">
+                <div class="muted" style="margin-bottom:12px">Grade 4 · Summative · Term 2, 2026 — <em>the kind of
+                    report compiled manually by teachers today</em></div>
+                <div class="rrow"><span>Learners Assessed</span><span style="font-weight:700">38</span></div>
+                <div class="rrow"><span>Exceeding Expectations (EE)</span><span class="perf perf-EE">6 learners</span>
+                </div>
+                <div class="rrow"><span>Meeting Expectations (ME)</span><span class="perf perf-ME">19 learners</span>
+                </div>
+                <div class="rrow"><span>Approaching Expectations (AE)</span><span class="perf perf-AE">10
+                    learners</span></div>
+                <div class="rrow"><span>Below Expectations (BE)</span><span class="perf perf-BE">3 learners</span></div>
+                <hr class="divider" />
+                <div class="rrow"><span>Strongest Learning Area</span><span class="badge badge-green">Creative
+                    Arts</span></div>
+                <div class="rrow" style="border:none"><span>Needs Most Support</span><span
+                    class="badge badge-gold">Mathematics</span></div>
+                <hr class="divider" />
+                <button class="btn btn-outline btn-sm" style="width:100%">⬇ Download / Print This Report</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /app -->
+
+  <!-- ══════════════ MODALS ══════════════ -->
+
+  <!-- Add Learner -->
+  <div class="overlay" id="mAddStudent">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">➕ Add New Learner</div><button class="modal-close"
+          onclick="closeModal('mAddStudent')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="poc-banner" style="margin-bottom:12px">⚠️ Prototype — this form does not save data.</div>
+        <div class="form-grid">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="e.g. Amina" /></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="e.g. Hassan" /></div>
+          <div class="fg"><label>Date of Birth</label><input type="date" /></div>
+          <div class="fg"><label>Gender</label><select>
+              <option>Female</option>
+              <option>Male</option>
+            </select></div>
+          <div class="fg"><label>Grade / Level</label>
+            <select>
+              <optgroup label="Pre-Primary">
+                <option>PP1</option>
+                <option>PP2</option>
+              </optgroup>
+              <optgroup label="Lower Primary">
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+              </optgroup>
+              <optgroup label="Upper Primary">
+                <option>Grade 4</option>
+                <option>Grade 5</option>
+                <option>Grade 6</option>
+              </optgroup>
+              <optgroup label="Junior Secondary">
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="fg"><label>Date of Admission</label><input type="date" /></div>
+          <div class="fg"><label>Guardian Full Name</label><input type="text" placeholder="Parent or guardian name" />
+          </div>
+          <div class="fg"><label>Guardian Phone</label><input type="text" placeholder="07XX XXX XXX" /></div>
+          <div class="fg full"><label>Home Address</label><input type="text"
+              placeholder="Village / Estate, Ongata Rongai" /></div>
+          <div class="fg full"><label>Medical Conditions / Special Needs (optional)</label><textarea
+              placeholder="Leave blank if none"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('mAddStudent')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('mAddStudent')">Save Learner</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Learner -->
+  <div class="overlay" id="mViewStudent">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">👤 Learner Profile</div><button class="modal-close"
+          onclick="closeModal('mViewStudent')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-banner">
+          <div class="p-avatar">AH</div>
+          <div>
+            <div class="p-name">Amina Hassan</div>
+            <div class="p-meta">OPS/2026/247 · Grade 4 · Upper Primary · Female · Age 9</div>
+          </div>
+          <span class="badge badge-green" style="margin-left:auto">Active</span>
+        </div>
+        <div class="form-grid">
+          <div>
+            <div class="muted">Date of Birth</div>
+            <div style="font-weight:600;margin-top:2px">12 March 2017</div>
+          </div>
+          <div>
+            <div class="muted">Admission Date</div>
+            <div style="font-weight:600;margin-top:2px">07 January 2026</div>
+          </div>
+          <div>
+            <div class="muted">Guardian</div>
+            <div style="font-weight:600;margin-top:2px">Hassan Ali</div>
+          </div>
+          <div>
+            <div class="muted">Guardian Phone</div>
+            <div style="font-weight:600;margin-top:2px">0712 345 678</div>
+          </div>
+          <div class="full">
+            <div class="muted">Address</div>
+            <div style="font-weight:600;margin-top:2px">Kware Estate, Ongata Rongai</div>
+          </div>
+        </div>
+        <hr class="divider" />
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:9px">Academic Summary – Term 2, 2026</div>
+        <div class="rrow"><span>Fee Status</span><span class="badge badge-green">Fully Paid</span></div>
+        <div class="rrow"><span>Overall CBC Performance</span><span class="perf perf-ME">Meeting Expectations</span>
+        </div>
+        <div class="rrow"><span>Strongest Learning Area</span><span class="badge badge-green">Creative Arts (EE)</span>
+        </div>
+        <div class="rrow"><span>Needs Support In</span><span class="badge badge-gold">Mathematics (AE)</span></div>
+        <div class="rrow" style="border:none"><span>Attendance This Month</span><span
+            style="font-weight:700;color:var(--green)">86%</span></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('mViewStudent')">Close</button>
+        <button class="btn btn-primary">Edit Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Fee -->
+  <div class="overlay" id="mRecordFee">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">💳 Record Fee Payment</div><button class="modal-close"
+          onclick="closeModal('mRecordFee')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="poc-banner" style="margin-bottom:12px">⚠️ Prototype — this form does not save data.</div>
+        <div class="form-grid">
+          <div class="fg full"><label>Learner Name or Admission No.</label><input type="text"
+              placeholder="Search learner…" /></div>
+          <div class="fg"><label>Term</label><select>
+              <option>Term 2, 2026</option>
+              <option>Term 1, 2026</option>
+            </select></div>
+          <div class="fg"><label>Amount Paid (KES)</label><input type="number" placeholder="e.g. 3500" /></div>
+          <div class="fg"><label>Payment Date</label><input type="date" value="2026-07-15" /></div>
+          <div class="fg"><label>Payment Method</label><select>
+              <option>M-Pesa</option>
+              <option>Cash</option>
+              <option>Bank Transfer</option>
+              <option>Cheque</option>
+            </select></div>
+          <div class="fg"><label>M-Pesa / Receipt Reference</label><input type="text" placeholder="e.g. QHX4K2J1L0" />
+          </div>
+          <div class="fg full"><label>Notes (optional)</label><textarea
+              placeholder="e.g. Balance to be cleared by 31 July 2026"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('mRecordFee')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('mRecordFee')">Save Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enter Assessment -->
+  <div class="overlay" id="mAddGrade">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">📝 Enter CBC Assessment</div><button class="modal-close"
+          onclick="closeModal('mAddGrade')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="poc-banner" style="margin-bottom:12px">⚠️ Prototype — assessment entered here is not saved.</div>
+        <div class="form-grid">
+          <div class="fg"><label>Grade / Level</label>
+            <select>
+              <optgroup label="Pre-Primary">
+                <option>PP1</option>
+                <option>PP2</option>
+              </optgroup>
+              <optgroup label="Lower Primary">
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+              </optgroup>
+              <optgroup label="Upper Primary">
+                <option>Grade 4</option>
+                <option>Grade 5</option>
+                <option>Grade 6</option>
+              </optgroup>
+              <optgroup label="Junior Secondary">
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="fg"><label>Assessment Type</label>
+            <select>
+              <option>Summative Assessment</option>
+              <option>Formative CAT 1</option>
+              <option>Formative CAT 2</option>
+              <option>Portfolio Review</option>
+            </select>
+          </div>
+          <div class="fg"><label>Term</label><select>
+              <option>Term 2, 2026</option>
+              <option>Term 1, 2026</option>
+            </select></div>
+          <div class="fg"><label>Learning Area</label>
+            <select>
+              <optgroup label="Lower Primary">
+                <option>Literacy Activities</option>
+                <option>Kiswahili</option>
+                <option>Mathematics</option>
+                <option>Environmental Activities</option>
+                <option>Creative Activities</option>
+                <option>Religious Education</option>
+              </optgroup>
+              <optgroup label="Upper Primary">
+                <option>English</option>
+                <option>Kiswahili</option>
+                <option>Mathematics</option>
+                <option>Integrated Science</option>
+                <option>Social Studies</option>
+                <option>Creative Arts &amp; Sports</option>
+                <option>Agriculture</option>
+                <option>Religious Education</option>
+              </optgroup>
+              <optgroup label="Junior Secondary">
+                <option>English</option>
+                <option>Kiswahili</option>
+                <option>Mathematics</option>
+                <option>Integrated Science</option>
+                <option>Social Studies</option>
+                <option>Business Studies</option>
+                <option>Creative Arts</option>
+                <option>Agriculture &amp; Nutrition</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="fg full"><label>Learner Name</label><input type="text" placeholder="Search or select learner…" />
+          </div>
+          <div class="fg"><label>Performance Level</label>
+            <select>
+              <option>EE – Exceeding Expectations (85–100%)</option>
+              <option>ME – Meeting Expectations (70–84%)</option>
+              <option>AE – Approaching Expectations (50–69%)</option>
+              <option>BE – Below Expectations (0–49%)</option>
+            </select>
+          </div>
+          <div class="fg"><label>Teacher Remarks</label><input type="text"
+              placeholder="e.g. Shows strong creativity. Needs support in numeracy." /></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('mAddGrade')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('mAddGrade')">Save Assessment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Teacher -->
+  <div class="overlay" id="mAddTeacher">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">👩‍🏫 Add Teacher</div><button class="modal-close"
+          onclick="closeModal('mAddTeacher')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="fg"><label>First Name</label><input type="text" /></div>
+          <div class="fg"><label>Last Name</label><input type="text" /></div>
+          <div class="fg"><label>TSC Number</label><input type="text" placeholder="TSC/XXXXX" /></div>
+          <div class="fg"><label>Phone</label><input type="text" placeholder="07XX XXX XXX" /></div>
+          <div class="fg"><label>Learning Area(s)</label><input type="text"
+              placeholder="e.g. Mathematics, Integrated Science" /></div>
+          <div class="fg"><label>Grades Assigned</label><input type="text"
+              placeholder="e.g. Grade 7, Grade 8, Grade 9" /></div>
+          <div class="fg full"><label>Email (optional)</label><input type="email" /></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('mAddTeacher')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('mAddTeacher')">Save Teacher</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Ready -->
+  <div class="overlay" id="mReport">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">📄 Report Ready</div><button class="modal-close"
+          onclick="closeModal('mReport')">✕</button>
+      </div>
+      <div class="modal-body" style="text-align:center;padding:28px 21px">
+        <div style="font-size:44px;margin-bottom:12px">📊</div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:5px">CBC Assessment Analysis Report</div>
+        <div class="muted" style="margin-bottom:5px">Term 2, 2026 · All Grades · Generated 15 July 2026</div>
+        <div class="poc-banner" style="text-align:left;margin:14px 0">⚠️ In this prototype, download and print are not
+          functional. In the full production system, this button would generate a printable PDF report — eliminating the
+          manual compilation work teachers currently do after every assessment.</div>
+        <button class="btn btn-primary" style="width:100%;margin-bottom:9px" onclick="closeModal('mReport')">⬇ Download
+          PDF (demo)</button>
+        <button class="btn btn-outline" style="width:100%" onclick="closeModal('mReport')">🖨 Print Report
+          (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pages = {
+      dashboard: { title: "Dashboard", crumb: "Overview · Term 2, 2026", btn: "+ Add Learner", fn: "openModal('mAddStudent')" },
+      students: { title: "Learners", crumb: "Records · All Grades", btn: "+ Add Learner", fn: "openModal('mAddStudent')" },
+      fees: { title: "Fees & Payments", crumb: "Finance · Term 2, 2026", btn: "+ Record Payment", fn: "openModal('mRecordFee')" },
+      assessment: { title: "CBC Assessment", crumb: "Performance Levels · Term 2, 2026", btn: "+ Enter Assessment", fn: "openModal('mAddGrade')" },
+      attendance: { title: "Attendance", crumb: "Daily Register · July 2026", btn: "Mark Today", fn: "" },
+      teachers: { title: "Teachers", crumb: "Staff Records", btn: "+ Add Teacher", fn: "openModal('mAddTeacher')" },
+      reports: { title: "Reports", crumb: "Analysis & Export", btn: "Generate Report", fn: "openModal('mReport')" },
+    };
+    function showPage(id, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      if (el) el.classList.add('active');
+      const c = pages[id];
+      document.getElementById('pgTitle').textContent = c.title;
+      document.getElementById('pgCrumb').textContent = c.crumb;
+      const b = document.getElementById('topBtn');
+      b.textContent = c.btn; b._fn = c.fn;
+    }
+    function handleTop() { const f = document.getElementById('topBtn')._fn; if (f) eval(f); }
+    function openModal(id) { document.getElementById(id).classList.add('open') }
+    function closeModal(id) { document.getElementById(id).classList.remove('open') }
+    document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open') }));
+    function filterStudents(v) { document.querySelectorAll('#sTbody tr').forEach(r => { r.style.display = r.textContent.toLowerCase().includes(v.toLowerCase()) ? '' : 'none' }); }
+    function filterGrade(v) { document.querySelectorAll('#sTbody tr').forEach(r => { r.style.display = (!v || r.textContent.includes(v)) ? '' : 'none' }); }
+    function doLogin() { document.getElementById('loginScreen').style.display = 'none'; document.getElementById('app').classList.add('visible'); }
+    function doLogout() { document.getElementById('app').classList.remove('visible'); document.getElementById('loginScreen').style.display = 'flex'; }
+    document.getElementById('topBtn')._fn = "openModal('mAddStudent')";
+  </script>
+</body>
+
+</html>
